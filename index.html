@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miradas que matan | Centro de Estética en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #1a1a1a;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-gold { background-color: var(--gold); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-2xl font-serif font-bold tracking-tighter text-dark">MIRADAS QUE MATAN</span>
+                <span class="text-[10px] tracking-[0.3em] uppercase text-gold">Estética Avanzada</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#inicio" class="nav-link font-medium uppercase text-xs">Inicio</a>
+                <a href="#servicios" class="nav-link font-medium uppercase text-xs">Servicios</a>
+                <a href="#nosotros" class="nav-link font-medium uppercase text-xs">Sobre Nosotros</a>
+                <a href="#contacto" class="nav-link font-medium uppercase text-xs">Contacto</a>
+                <a href="tel:614221466" class="bg-gold text-white px-5 py-2 rounded-full text-xs font-bold hover:bg-opacity-90 transition">RESERVAR CITA</a>
+            </nav>
+
+            <button class="md:hidden text-2xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 flex flex-col p-6 space-y-4">
+            <a href="#inicio" onclick="toggleMenu()" class="uppercase text-sm font-semibold">Inicio</a>
+            <a href="#servicios" onclick="toggleMenu()" class="uppercase text-sm font-semibold">Servicios</a>
+            <a href="#nosotros" onclick="toggleMenu()" class="uppercase text-sm font-semibold">Sobre Nosotros</a>
+            <a href="#contacto" onclick="toggleMenu()" class="uppercase text-sm font-semibold">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=2000" alt="Estética" class="absolute inset-0 w-full h-full object-cover">
+        
+        <div class="relative z-20 text-center text-white px-6">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">La elegancia de tu mirada</h1>
+            <p class="text-lg md:text-xl font-light mb-8 max-w-2xl mx-auto italic">Especialistas en resaltar tu belleza natural con la última tecnología y un toque personal en Zaragoza.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#servicios" class="bg-gold border-2 border-gold text-white px-8 py-3 font-semibold hover:bg-transparent transition">DESCUBRIR SERVICIOS</a>
+                <a href="#contacto" class="border-2 border-white text-white px-8 py-3 font-semibold hover:bg-white hover:text-dark transition">DÓNDE ESTAMOS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="bg-dark py-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="text-white">
+                <div class="text-gold text-3xl mb-2"><i class="fas fa-star"></i></div>
+                <h3 class="text-2xl font-bold">5.0 / 5</h3>
+                <p class="text-gray-400 text-sm">Basado en 52 reseñas</p>
+            </div>
+            <div class="text-white border-y md:border-y-0 md:border-x border-gray-700 py-6 md:py-0">
+                <div class="text-gold text-3xl mb-2"><i class="fas fa-heart"></i></div>
+                <h3 class="text-2xl font-bold">Expertos</h3>
+                <p class="text-gray-400 text-sm">Tratos personalizados</p>
+            </div>
+            <div class="text-white">
+                <div class="text-gold text-3xl mb-2"><i class="fas fa-clock"></i></div>
+                <h3 class="text-2xl font-bold">Horario Amplio</h3>
+                <p class="text-gray-400 text-sm">Abierto hasta las 20:30</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold font-bold tracking-[0.3em] text-sm uppercase">Nuestros Tratamientos</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2">Servicios de Belleza</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-white group hover:shadow-2xl transition-all duration-300 rounded-lg overflow-hidden">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=1000" alt="Pestañas" class="w-full h-full object-cover group-hover:scale-110 transition">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3">Diseño de Mirada</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Extensiones de pestañas, lifting y laminado de cejas para una mirada impactante y natural.</p>
+                        <span class="text-gold font-bold text-sm">Saber más →</span>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-white group hover:shadow-2xl transition-all duration-300 rounded-lg overflow-hidden">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=1000" alt="Facial" class="w-full h-full object-cover group-hover:scale-110 transition">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3">Tratamientos Faciales</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Limpiezas profundas, hidratación y tratamientos antiedad personalizados para tu piel.</p>
+                        <span class="text-gold font-bold text-sm">Saber más →</span>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white group hover:shadow-2xl transition-all duration-300 rounded-lg overflow-hidden">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&q=80&w=1000" alt="Uñas" class="w-full h-full object-cover group-hover:scale-110 transition">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3">Manicura & Pedicura</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Cuidado experto de manos y pies con esmaltados de larga duración y diseños exclusivos.</p>
+                        <span class="text-gold font-bold text-sm">Saber más →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="nosotros" class="py-24 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=80&w=1000" alt="Local" class="rounded-lg shadow-xl">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-bold mb-6">Excelencia en Zaragoza</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                    En <strong>Miradas que matan</strong>, creemos que la belleza es una experiencia. Situados en el corazón de Zaragoza, nuestro centro combina la calidez de un trato cercano con la sofisticación de los tratamientos más punteros.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="text-gold mt-1"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4 class="font-bold">Especialistas Titulados</h4>
+                            <p class="text-sm text-gray-500">Nuestro equipo está en formación constante para ofrecerte lo mejor.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-gold mt-1"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4 class="font-bold">Productos Premium</h4>
+                            <p class="text-sm text-gray-500">Utilizamos solo marcas líderes para garantizar resultados duraderos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto & Mapa -->
+    <section id="contacto" class="py-24 bg-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">Pide tu cita hoy</h2>
+                    <p class="text-gray-400 mb-10">Estamos encantados de atenderte. Puedes llamarnos, escribirnos o visitarnos directamente en nuestro centro.</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-gold">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase text-gold tracking-widest">Dirección</p>
+                                <p>C. de José María Lacarra de Miguel, 43, 50008 Zaragoza</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-gold">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase text-gold tracking-widest">Teléfono / WhatsApp</p>
+                                <a href="tel:614221466" class="hover:text-gold transition">614 22 14 66</a>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-gold">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase text-gold tracking-widest">Horario de apertura</p>
+                                <p>Lunes a Viernes: 09:30 - 20:30</p>
+                                <p class="text-xs text-gray-500">Fines de semana: Consultar disponibilidad</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rounded-lg overflow-hidden h-96 lg:h-full bg-gray-800">
+                    <!-- Google Maps Placeholder / Embed -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.821193309228!2d-0.8841776!3d41.6441366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914ed0756eb9b%3A0x7d6b8b0e513835f8!2sC.%20de%20Jos%C3%A9%20Mar%C3%ADa%20Lacarra%20de%20Miguel%2C%2043%2C%2050008%20Zaragoza!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                        class="w-full h-full border-0 grayscale invert brightness-90"
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 text-center">
+        <div class="container mx-auto px-6">
+            <div class="mb-8 flex flex-col items-center">
+                <span class="text-xl font-serif font-bold text-white mb-2 uppercase">MIRADAS QUE MATAN</span>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2024 Miradas que matan. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <button onclick="openModal('aviso-legal')" class="hover:text-gold transition">Aviso Legal</button>
+                    <button onclick="openModal('privacidad')" class="hover:text-gold transition">Política de Privacidad</button>
+                    <button onclick="openModal('cookies')" class="hover:text-gold transition">Cookies</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legales Modals -->
+    <div id="aviso-legal" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto p-10 rounded shadow-2xl relative">
+            <button onclick="closeModal('aviso-legal')" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-dark">&times;</button>
+            <h2 class="text-2xl font-bold mb-6">Aviso Legal</h2>
+            <div class="text-sm text-gray-700 space-y-4">
+                <p><strong>Identificación del Titular:</strong> Miradas que matan (Estética Avanzada)</p>
+                <p><strong>Ubicación:</strong> C. de José María Lacarra de Miguel, 43, 50008 Zaragoza</p>
+                <p><strong>CIF/DNI:</strong> [Completar con NIF Real]</p>
+                <p><strong>Contacto:</strong> 614 22 14 66</p>
+                <p>En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa que este sitio web tiene por objeto facilitar el conocimiento de los servicios ofrecidos por la estética.</p>
+                <p>El acceso a este sitio web atribuye la condición de Usuario, implicando la aceptación plena y sin reservas de todas y cada una de las disposiciones incluidas en este Aviso Legal.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacidad" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto p-10 rounded shadow-2xl relative">
+            <button onclick="closeModal('privacidad')" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-dark">&times;</button>
+            <h2 class="text-2xl font-bold mb-6">Política de Privacidad</h2>
+            <div class="text-sm text-gray-700 space-y-4">
+                <p>De acuerdo con el Reglamento (UE) 2016/679 (RGPD), le informamos que sus datos personales serán tratados por Miradas que matan con la finalidad de gestionar su solicitud de cita o información.</p>
+                <p><strong>Responsable del Tratamiento:</strong> Miradas que matan</p>
+                <p><strong>Finalidad:</strong> Prestación de servicios estéticos y comunicación comercial bajo consentimiento previo.</p>
+                <p><strong>Legitimación:</strong> Ejecución de un contrato de servicio o consentimiento del interesado.</p>
+                <p><strong>Derechos:</strong> Puede ejercer sus derechos de acceso, rectificación, supresión y portabilidad dirigiéndose a nuestra dirección física en Zaragoza o vía telefónica.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookies" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto p-10 rounded shadow-2xl relative">
+            <button onclick="closeModal('cookies')" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-dark">&times;</button>
+            <h2 class="text-2xl font-bold mb-6">Política de Cookies</h2>
+            <div class="text-sm text-gray-700 space-y-4">
+                <p>Este sitio web utiliza cookies propias y de terceros para mejorar su experiencia de navegación.</p>
+                <p><strong>¿Qué son las cookies?</strong> Son pequeños archivos de texto que se almacenan en su navegador cuando visita cualquier página web.</p>
+                <p><strong>Tipos de cookies utilizadas:</strong></p>
+                <ul class="list-disc pl-5">
+                    <li>Técnicas: Necesarias para el funcionamiento de la web.</li>
+                    <li>De análisis: Para medir el tráfico web (ej. Google Analytics).</li>
+                    <li>Sociales: Para permitir compartir contenido en redes sociales.</li>
+                </ul>
+                <p>Usted puede configurar su navegador para rechazar todas las cookies, sin embargo, algunas funciones de la web podrían no estar disponibles.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-dark text-white p-6 z-[60] flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-gray-300">Utilizamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra política de cookies.</p>
+        <div class="flex gap-4">
+            <button onclick="acceptCookies()" class="bg-gold text-white px-6 py-2 text-xs font-bold rounded">ACEPTAR</button>
+            <button onclick="openModal('cookies')" class="border border-gray-600 px-6 py-2 text-xs font-bold rounded">MÁS INFO</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function acceptCookies() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        window.onload = () => {
+            if (localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        };
+
+        // Cerrar modales si se hace clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('legal-modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
